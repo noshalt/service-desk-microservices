@@ -1,0 +1,27 @@
+### Create a ticket
+POST http://localhost:8081/api/tickets
+Content-Type: application/json
+
+{
+  "title": "Cannot log in to the portal",
+  "description": "User gets 'invalid credentials' after password reset",
+  "priority": "HIGH"
+}
+
+### Get all tickets
+GET http://localhost:8081/api/tickets
+
+### Get ticket by id
+GET http://localhost:8081/api/tickets/1
+
+### Validation error (empty title) - expect 400
+POST http://localhost:8081/api/tickets
+Content-Type: application/json
+
+{
+  "title": "",
+  "priority": "LOW"
+}
+
+### Not found - expect 404
+GET http://localhost:8081/api/tickets/9999
